@@ -28,4 +28,4 @@ Query 17 reconciles to query 10. Salaries are whole rupees per month. Only activ
 
 This snapshot excludes taxes, bonuses and salary history. The manager constraint blocks direct self-management but cannot detect longer cycles.
 
-[Query notes](LEARNING.md) � [Practice questions](exercises.sql)
+
