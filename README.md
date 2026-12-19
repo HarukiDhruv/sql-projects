@@ -1,7 +1,9 @@
 # SQL projects
 
-PostgreSQL case studies with reproducible datasets and checks for each report.
+PostgreSQL projects with reproducible datasets and validation queries.
 
-| Project | Question | Techniques |
-| --- | --- | --- |
-| [01 � Employee management](01-employee-management/) | How much does each department pay its active employees? | Foreign keys, self joins, aggregation, transactions |
+## [Employee management](01-employee-management/)
+
+A relational model for departments, reporting lines and monthly payroll. The 20 queries cover staffing, compensation and hiring trends across five departments.
+
+[Schema](01-employee-management/schema.sql) · [Reports](01-employee-management/queries.sql) · [Validation](01-employee-management/checks.sql)
