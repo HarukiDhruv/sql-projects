@@ -36,3 +36,18 @@ psql -X -v ON_ERROR_STOP=1 -d staff_reports -f checks.sql -f queries.sql
 [checks.sql](checks.sql) verifies department count, employee count, reporting lines, active headcount and monthly payroll. All five columns should return true.
 
 [changes.sql](changes.sql) runs a hire, activation, raise and departure in a single transaction. It rolls back at the end to preserve the original dataset.
+
+## Troubleshooting the seed checks
+
+The checks are specific to the untouched sample dataset, not general production constraints. A SQL statement returning `false` (or `NULL`) is not an execution error: `ON_ERROR_STOP=1` only stops on SQL errors, so inspect all five results.
+
+If headcount or payroll differs, use this read-only query to isolate the difference by employment status before changing any data:
+
+```sql
+SELECT status, count(*) AS employees, sum(salary) AS monthly_salary_inr
+FROM staff.employees
+GROUP BY status
+ORDER BY status;
+```
+
+The original seed contains 45 active, 3 inactive and 2 terminated employees. Only the active group should have a combined monthly salary of 2,272,000 INR. Use a new disposable database when reproducing the original fixture: `schema.sql` creates the schema and `seed.sql` inserts fixed primary keys, so running them twice against the same populated database is not supported.
